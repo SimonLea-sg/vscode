@@ -4,4 +4,5 @@
 
 ### Contents
 #### Apply-LLM-Patches
-Takes a correctly formatted LLM response 'patch' code box and apply the patches to files in your codebase. Includes LLM system prompt for providing and formatting formatting the 'patch' code box, VSCode task, PowerShell script to patch the files. 
+Takes a correctly formatted LLM response 'patch' code box, copied to your Windows clipboard and applies the patch(es) to file(s) in your codebase.</p>
+Includes LLM system prompt for providing and formatting formatting the 'patch' code box, VSCode task, PowerShell script to patch the files. 
