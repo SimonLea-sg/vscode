@@ -13,16 +13,16 @@
   },
   "tasks": [
     {
-      "label": "Apply Patch from Clipboard",
+      "label": "Apply Code Changes from Clipboard",
+      "detail": "Patches existing files and creates new files (with missing directories) from clipboard",
       "type": "shell",
-      "command": "& '${workspaceFolder}/.vscode/apply-patch.ps1'",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"utilities\\apply-code-change.ps1\"",
       "problemMatcher": [],
       "presentation": {
         "reveal": "always",
         "panel": "shared",
         "clear": true,
-        "showReuseMessage": false,
-        "focus": false
+        "showReuseMessage": false
       }
     }
   ]

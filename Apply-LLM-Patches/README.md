@@ -1,6 +1,6 @@
 # LLM Clipboard Patching System for VS Code
 
-A lightweight, token-efficient patching utility for developers pair-programming with LLMs (Google AI Studio, ChatGPT, Claude, etc.) in **VS Code on Windows**.
+A lightweight, token-efficient patching utility for developers pair-programming with LLMs (Google AI Studio, ChatGPT, Claude, etc.) in **VS Code on Windows** (tested with Google AI Studio).
 
 Instead of asking LLMs to regenerate whole files (which wastes output tokens and context) or manually hunting through lines to drop in snippets, this tool lets the LLM generate **Git-style SEARCH/REPLACE blocks**. With a single copy click and a shortcut (`Ctrl+Alt+V`), changes are applied directly to your local workspace files.
 
@@ -9,8 +9,10 @@ Instead of asking LLMs to regenerate whole files (which wastes output tokens and
 ## ✨ Features
 
 - **Token Efficient:** Models only generate the lines being changed plus 2–3 lines of context.
-- **One-Click Workflow:** Copy the patch card in your browser, switch to VS Code, press `Ctrl+Alt+V`.
+- **One-Click Workflow:** Copy the patch code block in your browser, switch to VS Code, press `Ctrl+Alt+V`.
 - **Multi-File & Multi-Block:** Handles multiple modifications across different files in a single copy-paste action.
+- **Create New files:** Creates files and missing paths before populating the files with code.
+- **Delete code blocks:** Removes code by replacing searched code with nothing.
 - **Zero Dependencies:** Pure PowerShell—no Python environments (`.venv`), global packages, or interpreter conflicts.
 - **Safety First:** If a search block does not match or matches multiple locations ambiguously, the file is **not modified**, preventing partial corruption.
 - **Git Friendly:** Preserves Unix line endings (`LF`) and UTF-8 encoding (without BOM) to prevent ghost diffs in Git.
@@ -21,9 +23,9 @@ Instead of asking LLMs to regenerate whole files (which wastes output tokens and
 
 | File | Destination | Description |
 | :--- | :--- | :--- |
-| `apply-patch.ps1` | `.vscode/apply-patch.ps1` | The PowerShell patch engine that reads the clipboard and updates workspace files. |
+| `apply-code-change.ps1` | `.vscode/apply-code-change.ps1` | The PowerShell patch engine that reads the clipboard and updates workspace files. |
 | `tasks.json` | `.vscode/tasks.json` | VS Code task configuration that executes the PowerShell patch script. |
-| `apply-patch-llm-system-prompt.txt` | LLM System Instructions | The prompt/instruction template telling the LLM how to format patch blocks. |
+| `apply-patch-llm-system-prompt.txt` | LLM System / handover Instructions | The prompt/instruction template telling the LLM how to format patch blocks. |
 
 ---
 
@@ -35,7 +37,7 @@ Instead of asking LLMs to regenerate whole files (which wastes output tokens and
 ```text
 your-project/
 ├── .vscode/
-│   ├── apply-patch.ps1
+│   ├── apply-code-change.ps1
 │   └── tasks.json
 └── ...
 ```
@@ -57,24 +59,24 @@ your-project/
 ### Step 3: Configure Your LLM (Google AI Studio / Web UI)
 Open your LLM interface (e.g., Google AI Studio).
 Open the System Instructions panel.
-Copy the entire contents of apply-patch-llm-system-prompt.txt and paste it into the system prompt area.
+Copy the entire contents of apply-patch-llm-system-prompt.txt and paste it into the system prompt area or in your input prompt.
 
-### Step 4 (Optional): Enable Terminal Command (apply-patch or patch)
+### Step 4 (Optional): Enable Terminal Command (apply-code-change or patch)
 1. If you also want to trigger patches by typing a command in your PowerShell terminal:
 2. Open your PowerShell profile:
 ```PowerShell
-function apply-patch {
-    $scriptPath = Join-Path (Get-Location) ".vscode/apply-patch.ps1"
+function apply-code-change {
+    $scriptPath = Join-Path (Get-Location) ".vscode/apply-code-changeh.ps1"
     if (Test-Path $scriptPath) {
         & $scriptPath
     } else {
-        Write-Host "[ERROR] Could not find .vscode/apply-patch.ps1 in current workspace." -ForegroundColor Red
+        Write-Host "[ERROR] Could not find .vscode/apply-code-change.ps1 in current workspace." -ForegroundColor Red
     }
 }
-Set-Alias patch apply-patch
+Set-Alias patch apply-code-change
 ```
 
-3. Reload your profile (. $PROFILE). You can now type 'patch' or 'apply-patch' in any terminal session.
+3. Reload your profile (. $PROFILE). You can now type 'patch' or 'apply-code-change' in any terminal session.
 
 ### 🛠️ Everyday Workflow
 1. Discuss Freely: Chat with the LLM about implementation details, design trade-offs, and alternative approaches.
